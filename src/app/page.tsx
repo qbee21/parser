@@ -1,103 +1,113 @@
-import Image from "next/image";
+import { ArrowRight, Building2, Sparkles } from "lucide-react";
 
-export default function Home() {
+import { FeatureGrid } from "@/components/sections/feature-grid";
+import { SavedSearches } from "@/components/search/saved-searches";
+import { SearchForm } from "@/components/search/search-form";
+import { APP_ALIAS, APP_NAME } from "@/lib/constants";
+
+export default function HomePage() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm/6 text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-[family-name:var(--font-geist-mono)] font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <main className="relative overflow-hidden">
+      <section className="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:px-8">
+        <div className="relative overflow-hidden rounded-[40px] border border-white/60 bg-[radial-gradient(circle_at_top_left,_rgba(255,255,255,0.95),_rgba(231,246,242,0.85)_45%,_rgba(213,234,229,0.92)_100%)] p-6 shadow-[0_28px_90px_rgba(19,57,52,0.12)] md:p-10">
+          <div className="absolute -right-20 top-0 h-56 w-56 rounded-full bg-[#9fd5ca]/50 blur-3xl" />
+          <div className="absolute -left-16 bottom-0 h-48 w-48 rounded-full bg-[#f4d9b7]/45 blur-3xl" />
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+          <div className="relative grid gap-8 xl:grid-cols-[1.1fr_0.9fr]">
+            <div className="space-y-6">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#cfe3de] bg-white/80 px-4 py-2 text-sm text-[#143632]">
+                <Sparkles className="h-4 w-4 text-[#0f766e]" />
+                Находите компании из 2GIS, у которых еще нет сайта
+              </div>
+
+              <div className="space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#143632] text-white">
+                    <Building2 className="h-6 w-6" />
+                  </div>
+                  <div>
+                    <p className="font-heading text-sm uppercase tracking-[0.3em] text-[#5d8078]">
+                      {APP_ALIAS}
+                    </p>
+                    <h1 className="max-w-3xl text-4xl font-semibold tracking-[-0.04em] text-[#143632] md:text-6xl">
+                      {APP_NAME}
+                    </h1>
+                  </div>
+                </div>
+
+                <p className="max-w-2xl text-lg leading-8 text-[#365b54]">
+                  Локальный радар для агентств, фрилансеров и отделов продаж: ищите
+                  бизнесы по городу, нише и радиусу, фильтруйте тех, у кого нет сайта,
+                  и сразу выгружайте лиды в удобный формат.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-4 text-sm text-[#365b54]">
+                <div className="rounded-full border border-[#cfe3de] bg-white/80 px-4 py-2">
+                  Поиск по категориям
+                </div>
+                <div className="rounded-full border border-[#cfe3de] bg-white/80 px-4 py-2">
+                  Горячие категории
+                </div>
+                <div className="rounded-full border border-[#cfe3de] bg-white/80 px-4 py-2">
+                  Экспорт в Excel / CSV
+                </div>
+              </div>
+
+              <a
+                href="#search"
+                className="inline-flex items-center gap-2 text-sm font-medium text-[#0f766e]"
+              >
+                Перейти к поиску
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            </div>
+
+            <div id="search">
+              <SearchForm />
+            </div>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl space-y-8 px-4 pb-16 sm:px-6 lg:px-8">
+        <FeatureGrid />
+
+        <div className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
+          <div className="rounded-[32px] border border-white/60 bg-white/80 p-6 shadow-[0_20px_60px_rgba(19,57,52,0.08)]">
+            <h2 className="text-2xl font-semibold text-[#143632]">Что уже готово в этой версии</h2>
+            <div className="mt-4 grid gap-4 md:grid-cols-2">
+              <div className="rounded-3xl bg-[#f7fbfa] p-5">
+                <p className="text-lg font-medium text-[#143632]">Главный экран</p>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  Быстрый вход в поиск: город, категория, радиус и фильтр по наличию сайта.
+                </p>
+              </div>
+              <div className="rounded-3xl bg-[#f7fbfa] p-5">
+                <p className="text-lg font-medium text-[#143632]">Результаты</p>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  Карточки компаний, статусы, рейтинг, ссылка в 2GIS и экспорт таблицы.
+                </p>
+              </div>
+              <div className="rounded-3xl bg-[#f7fbfa] p-5">
+                <p className="text-lg font-medium text-[#143632]">Локальное сохранение</p>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  Последние поиски сохраняются в браузере и доступны повторно одним кликом.
+                </p>
+              </div>
+              <div className="rounded-3xl bg-[#f7fbfa] p-5">
+                <p className="text-lg font-medium text-[#143632]">Готовность к API</p>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  Достаточно добавить `DGIS_API_KEY`, и приложение начнет ходить в
+                  официальный 2GIS Places API.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <SavedSearches />
+        </div>
+      </section>
+    </main>
   );
 }
